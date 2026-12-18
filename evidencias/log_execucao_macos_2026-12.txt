@@ -1,0 +1,52 @@
+================================================================================
+INICIANDO PIPELINE CIENTÍFICO XAI DATA REDUCTION (VERSÃO RIGOROSA OOF + VIF)
+================================================================================
+[*] Base de Dados: 2000 instâncias, 40 atributos iniciais.
+
+[ETAPA 1/7] Treinando Modelo Baseline (40 Atributos)...
+  [+] Gráfico do Baseline salvo em: assets/modulo1_baseline_metrics.png
+
+[ETAPA 2/7] Computando Explicabilidade Global via TreeSHAP...
+  [+] Gráficos SHAP salvos em: assets/modulo2_shap_summary.png
+
+[ETAPA 5/7] Executando Pré-Filtro Híbrido (Correlação + VIF) + shap-select Out-of-Fold...
+  [*] Pré-filtro Híbrido: 40 -> 40 (Pearson |r|<=0.90) -> 30 colunas (VIF <= 10).
+  [+] Gráfico diagnóstico do shap-select OOF salvo em: assets/modulo5_shap_select_analysis.png
+  [*] Selecionados 10 atributos pelo critério p < 0,05 (10/10 informativos, 0/20 ruídos).
+
+[ETAPA 3/7] Gerando rankings de atributos em todas as famílias de seleção...
+
+[ETAPA 4/7] Executando estudo de ablação progressiva em todas as famílias...
+  [+] Gráficos de ablação salvos em: assets/modulo4_ablation_curves.png
+
+[ETAPA 6/7] Otimizando Hiperparâmetros via Optuna (5-Fold CV) nos 10 atributos...
+  [*] Melhores Hiperparâmetros encontrados: {'n_estimators': 80, 'max_depth': 16, 'min_samples_split': 2, 'min_samples_leaf': 1, 'max_features': 'log2'}
+
+[ETAPA 7/7] Executando Auditoria Local via LIME (Instância Limítrofe + Coorte de Fronteira N=20)...
+  [+] Auditoria LIME comparativa salva em: assets/modulo3_lime_local.png
+  [*] R² LIME (Instância #295): Baseline = 0.3059 -> Reduzido = 0.3669
+  [*] R² LIME (Coorte N=20): Baseline = 0.2506±0.1015 -> Reduzido = 0.2452±0.0932
+  [*] Ruídos por Explicação Top-10 (Coorte N=20): Baseline = 4.15 -> Reduzido = 0.00
+  [+] Dashboard Executivo salvo com sucesso em: assets/dashboard_final_comparativo.png
+
+[+] Tabela comparativa mestre exportada com sucesso em: assets/tabela_comparativa_completa.csv
+
+===============================================================================================
+TABELA COMPARATIVA MESTRE: TODAS AS FAMÍLIAS DE SELEÇÃO vs. PROPOSTA XAI (OOF + VIF)
+===============================================================================================
+                                 Metodo        Familia  N_Atributos  Biomarcadores_Retidos (max 10)  Ruidos_Selecionados (max 20)  F1_Score  F1_CV_Media  Acuracia  ROC_AUC  Tempo_Selecao_s
+XAI Proposto (shap-select OOF + Optuna) XAI (Proposta)           10                              10                             0  0.888337     0.887109     0.910 0.968061        29.718209
+    XAI Proposto (shap-select OOF Puro) XAI (Proposta)           10                              10                             0  0.886139     0.888187     0.908 0.968768         4.985774
+                          Wrapper (RFE)        Wrapper           10                               7                             0  0.875912     0.866804     0.898 0.956555         4.050818
+                    Embedded (Lasso L1)       Embedded           10                               6                             1  0.868932     0.862107     0.892 0.963119         0.040865
+                    Embedded (Tree MDI)       Embedded           10                               7                             0  0.854369     0.843624     0.880 0.953452         0.006316
+                       Filter (ANOVA F)         Filter           10                               7                             0  0.850000     0.819653     0.880 0.950814         0.001972
+                         XAI (TreeSHAP)            XAI           10                               7                             0  0.845771     0.830883     0.876 0.949375         5.756465
+                   Filter (Mutual Info)         Filter           10                               5                             1  0.836538     0.822268     0.864 0.937620         0.162002
+       Baseline Completo (40 Atributos)     Referência           40                              10                            20  0.885645     0.864133     0.906 0.965449         0.000000
+
+SANITY CHECKS RIGOROSOS APROVADOS COM SUCESSO:
+  [OK] Recuperação Exata do Ground Truth : 10/10 informativos, 0/10 redundantes, 0/20 ruídos!
+  [OK] Desempenho Holdout F1             : Baseline = 0.8856 -> XAI Puro = 0.8861 -> XAI+Optuna = 0.8883
+  [OK] Estabilidade 5-Fold CV F1         : Baseline = 0.8641±0.0190 -> XAI+Optuna = 0.8871±0.0210
+===============================================================================================
