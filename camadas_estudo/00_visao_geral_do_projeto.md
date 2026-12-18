@@ -2,7 +2,7 @@
 
 **Trilha de Estudo:** XAI Aplicada à Redução de Dados em Machine Learning  
 **Base Curricular:** Roteiro de Estudo — Etapa 0  
-**Contexto Técnico:** [pipeline_completo.py](file:///c:/Users/eduar/projetos/xai_data_reduction/pipeline_completo.py)
+**Contexto Técnico:** [pipeline_completo.py](../pipeline_completo.py)
 
 ---
 
@@ -71,7 +71,7 @@ Aqui reside a grande inovação do seu projeto: **XAI não é usada apenas para 
 
 ## 3. Onde Aparece no Código?
 
-No arquivo consolidado [pipeline_completo.py](file:///c:/Users/eduar/projetos/xai_data_reduction/pipeline_completo.py), essa visão de 30 mil pés se materializa na função orquestradora:
+No arquivo consolidado [pipeline_completo.py](../pipeline_completo.py), essa visão de 30 mil pés se materializa na função orquestradora:
 - `executar_pipeline_completo()`: A função mestra que encadeia a geração sintética, o baseline, a auditoria SHAP/LIME, a ablação, o pré-filtro, o shap-select, a sintonia bayesiana com Optuna e o Dashboard Comparativo.
 
 ---

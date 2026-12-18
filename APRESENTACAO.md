@@ -1,5 +1,7 @@
 # Apresentação Profissional: XAI Data Reduction
 
+> **Nota:** este texto foi escrito sobre uma versão anterior do pipeline (antes do pré-filtro VIF e do `shap-select` Out-of-Fold). Os números consolidados e atuais estão no [README](README.md#resultados).
+
 ## Identidade e Proposta de Valor
 
 **XAI Data Reduction** é uma pesquisa experimental e laboratório metodológico pioneiro em **Explicabilidade de Inteligência Artificial (XAI)** e **Engenharia de Recursos (Feature Engineering)**. O projeto investiga quantitativamente se a atribuição global de relevância baseada em Teoria dos Jogos (**TreeSHAP**) pode guiar a redução de dimensionalidade sem perda de capacidade preditiva, superando baselines clássicos das famílias *filter* (Mutual Information), *wrapper* (RFE) e *embedded* (Regressão Logística L1 Lasso).
@@ -30,21 +32,21 @@ O pipeline divide o problema em duas frentes complementares:
 
 ## Evidências Reais Produzidas e Validadas
 
-Todas as figuras foram produzidas via execução real do pipeline e encontram-se organizadas no diretório [`evidencias/`](file:///d:/projetos/xai_data_reduction/evidencias/):
+Todas as figuras foram produzidas via execução real do pipeline e encontram-se organizadas no diretório [`evidencias/`](evidencias/):
 
-1. **[evidencias/modulo1_baseline_metrics.png](file:///d:/projetos/xai_data_reduction/evidencias/modulo1_baseline_metrics.png)**: Matriz de confusão e curva ROC do modelo baseline de 40 atributos.
-2. **[evidencias/modulo2_shap_summary.png](file:///d:/projetos/xai_data_reduction/evidencias/modulo2_shap_summary.png)**: Painel SHAP global (Bar Plot e Beeswarm Plot dos 40 atributos).
-3. **[evidencias/modulo3_lime_local.png](file:///d:/projetos/xai_data_reduction/evidencias/modulo3_lime_local.png)**: Explicação forense LIME da decisão limiar ($P \approx 50\%$).
-4. **[evidencias/modulo4_ablation_curves.png](file:///d:/projetos/xai_data_reduction/evidencias/modulo4_ablation_curves.png)**: Curvas de ablação comparando SHAP vs Mutual Information, RFE e L1 Lasso.
-5. **[evidencias/modulo5_shap_select_analysis.png](file:///d:/projetos/xai_data_reduction/evidencias/modulo5_shap_select_analysis.png)**: Diagnóstico do teste de hipótese `shap-select` aprovando os 10 atributos ótimos.
-6. **[evidencias/dashboard_final_comparativo.png](file:///d:/projetos/xai_data_reduction/evidencias/dashboard_final_comparativo.png)**: Dashboard executivo de 4 painéis sintetizando a vitória do modelo compacto.
-7. **[evidencias/log_execucao_real.txt](file:///d:/projetos/xai_data_reduction/evidencias/log_execucao_real.txt)**: Log completo com tempo de execução, checkpoints e sanity checks.
+1. **[evidencias/modulo1_baseline_metrics.png](evidencias/modulo1_baseline_metrics.png)**: Matriz de confusão e curva ROC do modelo baseline de 40 atributos.
+2. **[evidencias/modulo2_shap_summary.png](evidencias/modulo2_shap_summary.png)**: Painel SHAP global (Bar Plot e Beeswarm Plot dos 40 atributos).
+3. **[evidencias/modulo3_lime_local.png](evidencias/modulo3_lime_local.png)**: Explicação forense LIME da decisão limiar ($P \approx 50\%$).
+4. **[evidencias/modulo4_ablation_curves.png](evidencias/modulo4_ablation_curves.png)**: Curvas de ablação comparando SHAP vs Mutual Information, RFE e L1 Lasso.
+5. **[evidencias/modulo5_shap_select_analysis.png](evidencias/modulo5_shap_select_analysis.png)**: Diagnóstico do teste de hipótese `shap-select` aprovando os 10 atributos ótimos.
+6. **[evidencias/dashboard_final_comparativo.png](evidencias/dashboard_final_comparativo.png)**: Dashboard executivo de 4 painéis sintetizando a vitória do modelo compacto.
+7. **[evidencias/log_execucao_real.txt](evidencias/log_execucao_real.txt)**: Log completo com tempo de execução, checkpoints e sanity checks.
 
 ---
 
 ## Documento Executivo Word (.docx)
 
 O relatório editorial completo foi compilado e está pronto para apresentação:
-- **Arquivo**: [XAI_Data_Reduction_Relatorio_Publicacao.docx](file:///d:/projetos/xai_data_reduction/XAI_Data_Reduction_Relatorio_Publicacao.docx)
+- **Arquivo**: [XAI_Data_Reduction_Relatorio_Publicacao.docx](XAI_Data_Reduction_Relatorio_Publicacao.docx)
 - **Estrutura**: Resumo executivo, fundamentação teórica de XAI e Teoria dos Jogos, protocolo experimental, 6 figuras de alta resolução incorporadas com legendas técnicas, tabela comparativa multidimensional e considerações éticas de não-causalidade (NIST AI RMF e Molnar).
 
