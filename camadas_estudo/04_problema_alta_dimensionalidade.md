@@ -368,7 +368,7 @@ Explique sem consultar o texto e depois confira sua resposta:
 3. Qual a diferenca entre um atributo informativo e um atributo redundante?
 4. Por que 2.000 pacientes em 40 dimensoes tornam o espaco matematico praticamente vazio?
 5. Como colunas de puro ruido afetam o tempo de processamento de um Random Forest?
-6. O que aconteceria no pronto-socorro se um sistema dependesse de 40 exames lentos para triar uma emergencia?
+6. O que aconteceria no pronto atendimento se um sistema dependesse de 40 exames lentos para triar uma emergencia?
 
 ### Mini-desafio pratico
 

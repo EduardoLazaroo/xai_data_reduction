@@ -62,7 +62,7 @@ O pre-filtro responde “o que e parado ou repetido?”. A Camada 11 faz uma per
 
 Pearson ajudou a consolidar a linguagem moderna da correlacao e da estatistica aplicada, mas a cultura estatistica madura tambem ensina seus limites: correlacao linear nao e causalidade, nem detecta toda relacao relevante. Consulte a historia do [coeficiente de correlacao de Pearson](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) e a documentacao de [VarianceThreshold](https://scikit-learn.org/stable/modules/feature_selection.html#variance-threshold) para relacionar a ideia classica a implementacao moderna.
 
-O pre-filtro e uma tradicao de engenharia pragmatica: usar uma ferramenta barata para nao gastar uma ferramenta sofisticada com lixo obvio. O artefato visual mais importante e a matriz de correlacao produzida no laboratorio; ela deve ser lida como evidencia amostral, nao como mapa de causalidade.
+O pre-filtro e uma tradicao de engenharia pragmatica: usar uma ferramenta barata para nao gastar uma ferramenta sofisticada com ruido obvio. O artefato visual mais importante e a matriz de correlacao produzida no laboratorio; ela deve ser lida como evidencia amostral, nao como mapa de causalidade.
 
 **Pergunta cultural:** por que a estatistica classica continua viva na era da XAI? Porque custo computacional, escala de dados e controle de qualidade continuam sendo problemas concretos, independentemente do nome do algoritmo.
 

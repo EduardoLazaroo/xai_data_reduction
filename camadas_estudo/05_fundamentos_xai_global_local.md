@@ -298,7 +298,7 @@ Os valores abaixo sao produzidos pelo codigo, nao devem ser decorados como const
 |---|---|---|
 | Tempo de calculo SHAP | custo em ms para extrair explicacoes da amostra | o explicador cabe no fluxo de treinamento? |
 | Concentracao no Top 10 | proporcao do impacto retida pelas 10 primeiras colunas | o sinal esta concentrado ou espalhado? |
-| Impacto residual dos ruidos | soma da importancia atribuida aos 20 ruidos | o modelo aprendeu a ignorar o lixo estatistico? |
+| Impacto residual dos ruidos | soma da importancia atribuida aos 20 ruidos | o modelo aprendeu a ignorar o ruido estatistico? |
 | Top 1 atributo | biomarcador de maior magnitude absoluta | esse achado tem respaldo na fisiopatologia? |
 
 ### Interpretacao clinica e de negocio

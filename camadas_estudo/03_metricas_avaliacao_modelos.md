@@ -76,7 +76,7 @@ O grafico [modulo1_baseline_metrics.png](../assets/modulo1_baseline_metrics.png)
 ## 📊 Elementos de Comunidade e Status
 
 - **Status:** `Métricas defendidas` quando uma métrica puder ser justificada pela consequência de negócio ou clínica.
-- **Debate:** “Qual erro deve ser priorizado no pronto-socorro: `FP` ou `FN`?”
+- **Debate:** “Qual erro deve ser priorizado no pronto atendimento: `FP` ou `FN`?”
 - **Papel rotativo:** medico, gestor de custo, paciente e cientista de dados escolhem limiares diferentes.
 
 ## 💡 Engajamento e Conhecimento
@@ -105,7 +105,7 @@ Imagine duas situacoes em um apartamento com sensor de fumaca:
 1. O alarme dispara porque uma torrada queimou na chapa. E um susto, gera incomodo, mas ninguem se fere. Isso e um **falso positivo** (alarme falso).
 2. O apartamento pega fogo de madrugada, mas a bateria do sensor acabou e ele fica em silencio. As pessoas continuam dormindo enquanto o incendio se espalha. Isso e um **falso negativo** (falha critica).
 
-Agora pense em um hospital onde 99 de cada 100 pacientes sao saudaveis. Um medico que carimbe "Saudavel" para todo mundo sem sequer olhar os exames tera **99% de acuracia**, mas matara 100% dos pacientes que realmente precisavam de socorro.
+Agora pense em um hospital onde 99 de cada 100 pacientes sao saudaveis. Um medico que carimbe "Saudavel" para todo mundo sem sequer olhar os exames tera **99% de acuracia**, mas deixara sem diagnostico 100% dos pacientes que realmente estavam doentes.
 
 **A grande sacada:** em problemas clinicos, os tipos de erro tem pesos humanos e financeiros completamente diferentes. Medir apenas a taxa global de acerto e perigoso.
 
@@ -142,9 +142,9 @@ Agora pense em um hospital onde 99 de cada 100 pacientes sao saudaveis. Um medic
 Pescador com arpao (Alta Precision)        Pescador com rede (Alto Recall)
 "So atiro se tiver certeza absoluta!"      "Pego tudo o que estiver no mar!"
            *      *                               [===================]
-           *  (Alvo certeiro)                      *   *   bota  lixo  *
+           *  (Alvo certeiro)                      *   *   bota  galho *
 Acerta quase todos os tiros,              Captura quase todos os peixes,
-mas deixa peixes escaparem (baixo recall). mas traz lixo junto (baixa precision).
+mas deixa peixes escaparem (baixo recall). mas traz detritos junto (baixa precision).
 ```
 
 ### O limiar de decisao e a curva ROC
@@ -324,7 +324,7 @@ Explique sem consultar o texto e depois confira sua resposta:
 
 1. Por que um modelo com 99% de acuracia pode ser inutil para rastrear doencas raras?
 2. O que acontece com o F1-score se a Precision for 1.0 e o Recall for 0.0?
-3. Explique a diferenca entre um falso positivo (FP) e um falso negativo (FN) em um pronto-socorro.
+3. Explique a diferenca entre um falso positivo (FP) e um falso negativo (FN) em um pronto atendimento.
 4. O que significa um ROC-AUC de 0.50 e um ROC-AUC de 1.00?
 5. Qual a consequencia de ajustar o limiar de decisao (`threshold`) para um valor muito baixo como 0.20?
 6. Por que nunca devemos avaliar a matriz de confusao final nos dados em que o modelo treinou?
