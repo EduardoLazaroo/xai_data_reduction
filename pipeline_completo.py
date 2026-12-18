@@ -24,7 +24,7 @@ Este script consolida 100% das etapas experimentais com rigor metodológico:
        sem corte arbitrário Top-K, recuperando 10/10 atributos informativos e 0/20 ruídos).
   7. Otimização Bayesiana de Hiperparâmetros via Optuna (TPE, 20 trials, 5-fold CV) no espaço reduzido.
   8. Auditoria Forense Local via LIME na Fronteira de Decisão (P ≈ 50%):
-     - Inspeção da Observação Limítrofe #178 e da Coorte de Fronteira (Top-20 instâncias mais incertas).
+     - Inspeção da observação limítrofe (mais próxima de P = 50%) e da Coorte de Fronteira (Top-20 instâncias mais incertas).
   9. Avaliação Multidimensional de Interpretabilidade e Exportação da Tabela Comparativa Mestre (CSV).
 ===================================================================================
 """
@@ -544,7 +544,7 @@ def otimizar_optuna(X_train_red, y_train, n_trials=20, random_state=42):
 
 
 # =============================================================================
-# ETAPA 7: AUDITORIA LOCAL VIA LIME (INSTÂNCIA #178 + COORTE DE FRONTEIRA N=20)
+# ETAPA 7: AUDITORIA LOCAL VIA LIME (INSTÂNCIA LIMÍTROFE + COORTE DE FRONTEIRA N=20)
 # =============================================================================
 def executar_auditoria_lime_comparativa(
     modelo_base, modelo_red, X_train_base, X_train_red, X_test_base, X_test_red, y_proba_base,
@@ -552,10 +552,10 @@ def executar_auditoria_lime_comparativa(
 ):
     """
     Audita a fidelidade local (Surrogate R²) e a contaminação por ruído nas explicações LIME:
-    1. Na observação mais próxima do limiar crítico P = 50% (Observação #178).
+    1. Na observação mais próxima do limiar crítico P = 50% (índice calculado em tempo de execução).
     2. Em uma coorte das N=20 observações mais incertas da fronteira de decisão (P ≈ 50%).
     """
-    print("\n[ETAPA 7/7] Executando Auditoria Local via LIME (Instância #178 + Coorte de Fronteira N=20)...")
+    print("\n[ETAPA 7/7] Executando Auditoria Local via LIME (Instância Limítrofe + Coorte de Fronteira N=20)...")
 
     ordem_incerteza = np.argsort(np.abs(y_proba_base - 0.50))
     idx_limiar = int(ordem_incerteza[0])
@@ -695,6 +695,7 @@ def avaliar_metricas_interpretabilidade_multidimensional(
         "massa_shap_selecionada_pct": massa_shap_selecionada,
         "r2_fidelidade_base": r2_base,
         "r2_fidelidade_red": r2_red,
+        "paciente_idx": auditoria_lime["paciente_idx"],
         "r2_coorte_base_media": auditoria_lime["r2_coorte_base_media"],
         "r2_coorte_base_std": auditoria_lime["r2_coorte_base_std"],
         "r2_coorte_red_media": auditoria_lime["r2_coorte_red_media"],
@@ -757,7 +758,7 @@ def gerar_dashboard_executivo(m_base, m_red_puro, m_red_opt, inter_metrics, outp
     axes[1, 0].grid(True, alpha=0.3, axis='y')
 
     # 4. Métricas de Interpretabilidade e Pureza
-    metricas_inter = ["R² LIME\n(Obs. #178)", "R² LIME Médio\n(Coorte N=20)", "Recuperação do\nGround Truth (10/10)"]
+    metricas_inter = [f"R² LIME\n(Obs. #{inter_metrics['paciente_idx']})", "R² LIME Médio\n(Coorte N=20)", "Recuperação do\nGround Truth (10/10)"]
     valores_base = [inter_metrics["r2_fidelidade_base"], inter_metrics["r2_coorte_base_media"], 0.50]
     valores_red = [inter_metrics["r2_fidelidade_red"], inter_metrics["r2_coorte_red_media"], 1.00]
 
@@ -825,7 +826,7 @@ def executar_pipeline_completo():
     modelo_campeao = RandomForestClassifier(**best_params, random_state=42, n_jobs=1)
     m_reduzido, y_pred_red, y_proba_red = treinar_e_avaliar_modelo(modelo_campeao, X_train_red, X_test_red, y_train, y_test)
 
-    # 7. Auditoria Local LIME (Observação #178 + Coorte de Fronteira N=20)
+    # 7. Auditoria Local LIME (Observação Limítrofe + Coorte de Fronteira N=20)
     auditoria_lime = executar_auditoria_lime_comparativa(
         modelo_base, modelo_campeao,
         X_train, X_train_red,
