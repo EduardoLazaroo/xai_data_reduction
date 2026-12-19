@@ -145,7 +145,7 @@ O log da execução de referência (Windows 11, Python 3.13) está em [`evidenci
 
 ## Autor
 
-**Eduardo Lázaro Roesler de Oliveira**: [GitHub](https://github.com/EduardoLazaroo) · [LinkedIn](https://www.linkedin.com/in/eduardo-lazaro666/)
+**Eduardo Lázaro Roesler de Oliveira**: [GitHub](https://github.com/EduardoLazaroo) · [LinkedIn](https://www.linkedin.com/in/eduardo-lazaroo/)
 
 ## Licença
 
