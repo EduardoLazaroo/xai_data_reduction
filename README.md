@@ -1,5 +1,7 @@
 # XAI Data Reduction
 
+![XAI Data Reduction](docs/thumbnail.webp)
+
 Seleção de atributos guiada por explicabilidade (TreeSHAP + `shap-select` Out-of-Fold + LIME), comparada a métodos filter, wrapper e embedded em um benchmark sintético com *ground truth* conhecido.
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
